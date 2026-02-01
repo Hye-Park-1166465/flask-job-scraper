@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Results</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Results</h1>
+    <p class="subtitle">
+      Keyword: <strong>{{ term }}</strong> · Total: <strong>{{ total }}</strong>
+    </p>
+
+    <div class="actions">
+      <a class="link" href="/">← New search</a>
+    </div>
+
+    {% if total == 0 %}
+      <div class="note">
+        No results found. Try another keyword (e.g. <strong>python</strong>, <strong>java</strong>).
+      </div>
+    {% endif %}
+
+    <div class="results">
+      {% for job in jobs %}
+        <div class="card">
+          <div class="source">Source: {{ job.source }}</div>
+          <a class="job-link" href="{{ job.link }}" target="_blank">{{ job.title }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Scraper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Job Scraper</h1>
+    <p class="subtitle">Search terms like <strong>python</strong>, <strong>javascript</strong>, <strong>java</strong></p>
+
+    <form class="search-form" action="/search" method="get">
+      <input type="text" name="term" placeholder="Enter a keyword (e.g. python)" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="note">
+      <strong>Note:</strong> Some websites may temporarily block scraping. If one site returns no results, that's okay.
+    </div>
+  </div>
+</body>
+</html>
+
